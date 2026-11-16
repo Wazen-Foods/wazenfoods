@@ -1,132 +1,447 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0'>
-        <link href="assets/css/style.css" rel="stylesheet">
-        <title>Wazen</title>
-        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    </head>
-    <body>
-        <!-- Snowfall Background Animation -->
-        <section class="animated-background">
-            <div id="stars1"></div>
-            <div id="stars2"></div>
-            <div id="stars3"></div>
-        </section>
-        <!-- End of Snowfall Background Animation -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وازن | خيارك المتوازن — فطور، برغر، بوكسات اللمّة ووجبات صحية في عمّان</title>
+<meta name="description" content="وازن: أكل لذيذ ومتوازن في عمّان. فطور، برغر، سلطات وبوكسات اللمّة. شفا بدران وشارع مكة.">
+<link rel="canonical" href="https://wazenfoods.com/">
+<meta name="theme-color" content="#0F757D">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_JO">
+<meta property="og:title" content="وازن | خيارك المتوازن">
+<meta property="og:description" content="فطور، برغر، سلطات وبوكسات اللمّة. عروض جمعة وازن حتى 30 نوفمبر.">
+<meta property="og:image" content="assets/images/home/hero-wide.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gluten:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Hekaya FF";src:local("Hekaya FF Light"),url(assets/fonts/HekayaFF-Light.ttf) format("truetype");font-weight:300 700;font-display:swap}
+:root{
+ --teal:#0F757D;--teal-deep:#0B4F55;--teal-ink:#083A3F;--orange:#FFAF4E;--cream:#FFF3E4;--cream-2:#FFE7CA;--white:#fff;--campaign:#447175;
+ --bg:var(--cream);--text:var(--teal-deep);--head:var(--teal-ink);--card:#fff;--line:rgba(15,117,125,.14);
+ --shadow:0 10px 30px -12px rgba(8,58,63,.28);--r:20px;
+ --ar:"Hekaya FF","IBM Plex Sans Arabic",system-ui,sans-serif;--en:"Gluten","Hekaya FF",system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{--bg:#062C30;--text:#FFF3E4;--head:#fff;--card:#0B3F44;--line:rgba(255,243,228,.16);--cream-2:#0B3F44}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:var(--ar);background:var(--bg);color:var(--text);font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:16px}
+@media(min-width:720px){.wrap{padding-inline:24px}}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--orange);color:var(--teal-ink);padding:10px 16px;border-radius:12px;z-index:100}
+.skip:focus{top:8px}
+h1,h2,h3{color:var(--head);line-height:1.25;font-weight:400}
+.num{font-family:var(--en);font-weight:700;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:inherit;font-size:1.0625rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--orange);color:var(--teal-ink)}
+.btn-primary:hover{background:#ffc078}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{border-color:currentColor;background:transparent}
+.btn-sm{min-height:44px;padding:0 18px;font-size:1rem}
 
-        <div class="min-h-full flex-h-center" id="background_div">
-            <input type="hidden" value="https://bio.link" id="app-url">
-                <input type="hidden" value="null" id="is-featured">
-                    <canvas id="bg-canvas" class="background-overlay"></canvas>
-                </input>
-            </input>
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--teal);color:#fff;box-shadow:0 2px 14px rgba(8,58,63,.25)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:68px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand span{font-size:1.5rem;color:#fff}
+.menus{display:flex;gap:8px}
+.menus a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;font-size:.95rem;text-decoration:none;line-height:1.2;text-align:center}
+.menus .m1{background:var(--orange);color:var(--teal-ink)}
+.menus .m2{background:var(--orange);color:var(--teal-ink)}
+.menus a:hover{filter:brightness(1.05)}
+.nav-links{display:none;gap:22px}
+.nav-links a{text-decoration:none;font-size:1rem;opacity:.92}
+.nav-links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+@media(min-width:960px){.nav-links{display:flex}}
+@media(max-width:520px){.brand span{display:none}.menus a{padding:0 12px;font-size:.88rem;flex:1}.menus{flex:1}}
 
-            <div class="mt-48 page-full-wrap relative ">
-                <input type="hidden" value="creator-page" id="page-type">
-                <img class="display-image m-auto" data-src="assets/images/logo.png" src="assets/images/logo.png" alt="[Your photo alt]"/>
-                <h2 class="page-title page-text-color page-text-font mt-16 text-center">Wazen وازن</h2>
+/* hero */
+.hero{position:relative;min-height:min(84vh,760px);display:grid;color:#fff;isolation:isolate;overflow:hidden;background:var(--teal-ink)}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(8,58,63,.92) 0%,rgba(8,58,63,.72) 38%,rgba(8,58,63,.05) 70%)}
+.hero .wrap{align-self:end;padding-block:64px 56px}
+.hero-copy{max-width:540px}
+.eyebrow{display:inline-block;background:var(--orange);color:var(--teal-ink);padding:2px 16px;border-radius:999px;font-size:.95rem;margin-bottom:16px}
+.hero h1{color:#fff;font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.1;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.8;margin-bottom:28px;max-width:34em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:719px){
+ .hero{min-height:88vh}
+ .hero::after{background:linear-gradient(0deg,rgba(8,58,63,.95) 0%,rgba(8,58,63,.78) 45%,rgba(8,58,63,0) 78%)}
+ .hero .wrap{padding-block:200px 36px}
+}
 
-                <div class="mt-24">
-                    <div class="page-item-wrap relative">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="menu.html" data-id="261652" data-type="page_item">
-                            <div class="item-title text-center title-wrapper">
-                                <span class="title-en">قائمة فرع شفا بدران</span>
-                                <span class="title-ar">Shafa Badran Menu</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="page-item-wrap relative">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="meccah_street_menu.html" data-id="261652" data-type="page_item">
-                            <div class="item-title text-center title-wrapper">
-                                <span class="title-ar">قائمة فرع شارع مكة</span>
-                                <span class="title-en">Meccah Street Menu</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="page-item-wrap relative">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="paper_menu.html" data-id="261652" data-type="page_item">
-                            <div class="item-title text-center title-wrapper">
-                                <span class="title-ar">القائمة الورقية</span>
-                                <span class="title-en">Paper Menu</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="page-item-wrap relative" style="background-color: #ffcd88;">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="breakfast.html" data-id="261652" data-type="page_item">
-                            <span class="item-title text-center">الإفطار</span>
-                        </a>
-                    </div>
-                    <!--<div class="page-item-wrap relative">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="ramadan_menu.html" data-id="261652" data-type="page_item">
-                            <span class="item-title text-center">منيو رمضان</span>
-                        </a>
-                    </div>
-                    <div class="page-item-wrap relative" style="background-color: #ffcd88;">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="istiqlal_offers.html" data-id="261652" data-type="page_item">
-                            <span class="item-title text-center">عروض الاستقلال</span>
-                        </a>
-                    </div>
-                    <div class="page-item-wrap relative" style="background-color: #ffcd88;">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="wazen_birthday.html" data-id="261652" data-type="page_item">
-                            <img class="link-each-image" data-src="assets/images/credly.png" src="assets/images/wazen_birthday_2.png"/>
-                            <span class="item-title text-center">عروض عيد ميلاد وازن</span>
-                        </a>
-                    </div>-->
-                    <div class="page-item-wrap relative">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="subscriptions.html" data-id="261652" data-type="page_item">
-                            <span class="item-title text-center">الخيارات الصحية</span>
-                        </a>
-                    </div>
-                    <div class="page-item-wrap relative">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="branches.html" data-id="261652" data-type="page_item">
-                            <div class="item-title text-center title-wrapper">
-                                <span class="title-ar">فروعنا</span>
-                                <span class="title-en">Our Branches</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="page-item-wrap relative">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="https://www.instagram.com/wazen_foods/" data-id="261685" data-type="page_item">
-                            <img class="link-each-image" data-src="assets/images/github.png" src="assets/images/instagram.png"/>
-                            <span class="item-title text-center">Instagram</span>
-                        </a>
-                    </div>
-                    <div class="page-item-wrap relative">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="https://www.facebook.com/wazen.food" data-id="261685" data-type="page_item">
-                            <img class="link-each-image" data-src="assets/images/credly.png" src="assets/images/facebook.png"/>
-                            <span class="item-title text-center">Facebook</span>
-                        </a>
-                    </div>
-                    <div class="page-item-wrap relative" style="background-color: #F9B149;">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="https://wa.me/c/962797999094">
-                            <img class="link-each-image" src="assets/images/whatsapp.png"/>
-                            <span class="item-title text-center">Order via Whatsapp اطلب عبر الواتساب</span>
-                        </a>
-                    </div>
-                    <div class="page-item-wrap relative" style="background-color: #F9B149;">
-                        <div class="page-item flex-both-center absolute"></div>
-                        <a target="_blank" class="page-item-each py-10 flex-both-center" href="tel:0797999094">
-                            <img class="link-each-image" src="assets/images/phone.png"/>
-                            <span class="item-title text-center">Call Us Now اتصل الآن</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </body>
+/* seasonal banner */
+.season{position:relative;background:var(--campaign);color:#fff;overflow:hidden;isolation:isolate}
+.season::before{content:"";position:absolute;inset:0;background:url(assets/images/home/pattern-teal.png) center/520px;opacity:.10;z-index:-1}
+.season .wrap.head{display:grid;gap:18px;align-items:center;padding-block:28px}
+.season .title{display:grid;line-height:1.05;font-size:clamp(2rem,6vw,3.2rem)}
+.season .title span:nth-child(1){color:#fff}.season .title span:nth-child(2){color:#C7D4D6}.season .title span:nth-child(3){color:#A2B8BA}
+.season p{font-size:1.1rem;max-width:30em}
+.season .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:2px 14px;font-size:.95rem}
+.chip.hot{background:var(--orange);color:var(--teal-ink)}
+.season .cta{display:flex;flex-wrap:wrap;gap:10px}
+
+
+/* offers strip */
+section{padding-block:72px}
+#offers{overflow-x:clip}
+.offer,.step,.season{position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.7rem,4.5vw,2.6rem)}
+.sec-head p{opacity:.85}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 24px;margin-inline:-16px;scrollbar-width:thin;scrollbar-color:var(--orange) transparent}
+@media(min-width:720px){.strip{margin-inline:-24px;padding-inline:24px}}
+.offer{flex:0 0 min(78vw,270px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.offer .ph{position:relative;aspect-ratio:4/3.4;background:var(--cream-2)}
+.offer img{width:100%;height:100%;object-fit:cover}
+.pct{position:absolute;top:10px;inset-inline-start:10px;background:var(--orange);color:var(--teal-ink);border-radius:999px;padding:0 12px;font-size:.9rem;line-height:1.9}
+.offer .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.offer h3{font-size:1.25rem}
+.offer .d{font-size:.95rem;opacity:.85;flex:1}
+.price{display:flex;align-items:baseline;gap:10px;margin-block:4px 8px}
+.price .now{font-size:1.7rem;color:var(--teal);font-family:var(--en);font-weight:700}
+@media(prefers-color-scheme:dark){.price .now{color:var(--orange)}}
+.price s{opacity:.6;font-size:1rem}
+.vh{position:absolute;inset-inline-start:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.offer .btn{width:100%}
+.offer.more{background:var(--teal);color:#fff;text-decoration:none;justify-content:center;border:0}
+.more-in{padding:24px 20px;display:grid;gap:10px;justify-items:center;text-align:center}
+.more-in h3{color:#fff;font-size:1.4rem}.more-in p{opacity:.92;font-size:.95rem}
+.more .big{font-size:3.4rem;line-height:1;color:var(--orange)}
+.offer.more:hover .btn{background:#ffc078}
+.balad{position:relative;display:grid;border-radius:28px;overflow:hidden;color:#fff;isolation:isolate;min-height:340px;box-shadow:var(--shadow);background:var(--teal-ink)}
+.balad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.balad::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(8,58,63,.9) 0%,rgba(8,58,63,.65) 40%,rgba(8,58,63,0) 75%)}
+.balad .in{align-self:center;padding:32px 28px;max-width:460px}
+.balad h2{color:#fff;font-size:clamp(2rem,6vw,3.4rem);margin-bottom:8px}
+.balad p{font-size:1.15rem}
+@media(max-width:719px){.balad{min-height:380px}.balad::after{background:linear-gradient(0deg,rgba(8,58,63,.92) 0%,rgba(8,58,63,.6) 50%,rgba(8,58,63,0) 85%)}.balad .in{align-self:end;padding:24px 20px}}
+.new{display:inline-block;background:var(--orange);color:var(--teal-ink);font-size:1.15rem;padding:2px 20px;border-radius:999px;margin-bottom:10px;transform:rotate(-3deg);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.balad{text-decoration:none}.balad .go2{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:var(--teal-ink);font-size:1.4rem;margin-top:14px}.balad:hover img{transform:scale(1.03)}.balad img{transition:transform .5s}
+.top-tag{position:absolute;top:10px;inset-inline-end:10px;background:var(--teal-ink);color:#fff;border-radius:999px;padding:0 12px;font-size:.85rem;line-height:1.9}
+.serves{font-size:.9rem;color:var(--teal);margin-top:2px}
+@media(prefers-color-scheme:dark){.serves{color:var(--orange)}}
+.only{font-size:.85rem;background:var(--cream-2);border-radius:999px;padding:0 10px;display:inline-block;width:fit-content}
+
+.note{margin-top:8px;font-size:.95rem;opacity:.85}
+
+/* categories */
+.cats{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.cats{grid-template-columns:repeat(3,1fr);gap:20px}}
+.cat{position:relative;display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;color:#fff;text-decoration:none;box-shadow:var(--shadow);isolation:isolate;background:var(--teal)}
+@media(min-width:900px){.cat{aspect-ratio:1/1.05}}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.cat:hover img{transform:scale(1.05)}
+.cat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,58,63,.88),rgba(8,58,63,0) 58%)}
+.cat .t{position:absolute;inset-inline:16px;bottom:14px;display:flex;justify-content:space-between;align-items:end;gap:8px}
+.cat h3{color:#fff;font-size:clamp(1.15rem,3.6vw,1.7rem)}
+.cat small{display:block;font-size:.9rem;opacity:.92;line-height:1.4}
+.cat .go{flex:none;width:40px;height:40px;border-radius:50%;background:var(--orange);color:var(--teal-ink);display:grid;place-items:center}
+.cat .go svg{width:18px;height:18px;transform:scaleX(-1)}
+
+/* story */
+.story{background:var(--teal);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.story::before{content:"";position:absolute;inset:0;background:url(assets/images/home/pattern-teal.png) center/600px;opacity:.08;z-index:-1}
+.story .grid{display:grid;gap:36px;align-items:center}
+.story h2{color:#fff;font-size:clamp(1.9rem,5vw,3rem);margin-bottom:16px}
+.story h2 em{font-style:normal;color:var(--orange)}
+.story p{font-size:1.15rem;margin-bottom:14px;max-width:34em}
+.pillars{display:grid;gap:12px;margin-top:22px}
+.pillar{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.1);padding:14px 16px;border-radius:16px}
+.pillar b{font-weight:400;font-size:1.2rem;display:block;color:var(--orange)}
+.pillar span{font-size:1rem;opacity:.95}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photos img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);aspect-ratio:4/5}
+.photos img:nth-child(2){margin-top:32px}
+@media(min-width:900px){.story .grid{grid-template-columns:1.05fr 1fr;gap:64px}}
+
+/* how */
+.steps{display:grid;gap:16px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;counter-increment:s}
+.step::before{content:counter(s);font-family:var(--en);font-weight:700;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--orange);color:var(--teal-ink);margin-bottom:12px;font-size:1.2rem}
+.step h3{font-size:1.3rem;margin-bottom:4px}
+
+/* branches */
+.branches{display:grid;gap:16px}
+@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
+.branch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:8px;box-shadow:var(--shadow)}
+.branch h3{font-size:1.6rem}
+.branch .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+
+footer{background:var(--teal-ink);color:#fff;padding-block:48px 110px}
+footer .cols{display:grid;gap:28px}
+@media(min-width:760px){footer .cols{grid-template-columns:1.4fr 1fr 1fr}}
+footer img{width:84px;margin-bottom:10px}
+footer h4{font-weight:400;color:var(--orange);margin-bottom:8px;font-size:1.1rem}
+footer ul{list-style:none;padding:0;display:grid;gap:4px}
+footer a{text-decoration:none;opacity:.92}footer a:hover{text-decoration:underline;opacity:1}
+.copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:.9rem;opacity:.8}
+
+/* sticky mobile bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--teal-ink);box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+.bar .btn{flex:1;padding:0 10px}
+@media(min-width:900px){.bar{display:none}footer{padding-bottom:48px}}
+bdi{unicode-bidi:isolate}
+.season .wrap.head{display:grid;gap:14px;align-items:center;padding-block:26px 6px}
+@media(min-width:860px){.season .wrap.head{grid-template-columns:auto 1fr auto;gap:32px}.season .chips{justify-content:flex-start}}
+.season #offers{padding-block:4px 26px}
+.season .note{color:#fff;opacity:.9;margin-top:4px}
+.strip{padding-bottom:14px}
+.offer{flex:0 0 min(46vw,190px);text-decoration:none;color:var(--text)}
+.offer .ph{aspect-ratio:700/779}
+.offer .body{padding:10px 12px 14px;gap:2px}
+.offer h3{font-size:1.05rem;line-height:1.35}
+.price{margin-block:2px 0;gap:8px}
+.price .now{font-size:1.35rem}
+.price s{font-size:.95rem}
+.offer.more{flex:0 0 min(46vw,190px)}
+.more-in{padding:16px 12px;height:100%;align-content:center}
+.more .big{font-size:2.6rem}
+.more-in h3{font-size:1.15rem}
+.menu-cards{display:grid;gap:14px}
+@media(min-width:720px){.menu-cards{grid-template-columns:1fr 1fr;gap:20px}}
+.mcard{display:grid;gap:6px;justify-items:start;background:var(--teal);color:#fff;border-radius:24px;padding:26px 24px;text-decoration:none;box-shadow:var(--shadow);position:relative;overflow:hidden;isolation:isolate}
+.mcard::before{content:"";position:absolute;inset:0;background:url(assets/images/home/pattern-teal.png) center/420px;opacity:.12;z-index:-1}
+.mcard .mt{font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.2}
+.mcard .ms{opacity:.95;margin-bottom:8px}
+.mcard:hover .btn{background:#ffc078}
+.cats{grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:900px){.cats{grid-template-columns:repeat(6,1fr);gap:14px}}
+.cat{aspect-ratio:1/1}
+@media(min-width:900px){.cat{aspect-ratio:4/5}}
+.cat h3{font-size:1.05rem}.cat small{font-size:.8rem}
+.cat .go{width:32px;height:32px}.cat .t{inset-inline:12px;bottom:10px}
+.menus a{min-height:48px;padding:0 22px;font-size:1.05rem;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+@media(max-width:520px){.menus a{padding:0 10px;font-size:.95rem}}
+
+.hero p{font-size:clamp(1.25rem,3.2vw,1.8rem);line-height:1.6}
+.story-text p{font-size:1.2rem;margin-bottom:16px;max-width:30em}
+.story-text .lead{font-size:1.35rem}
+.story-text .sign{color:var(--orange);font-size:1.6rem;margin-top:8px}
+.mcard{background:#FFE3C2;color:var(--teal-ink);border:1px solid rgba(255,175,78,.45)}
+.mcard::before{background:url(assets/images/home/pattern-orange.png) center/420px;opacity:.22}
+.mcard .btn{background:var(--teal);color:#fff}
+.mcard:hover .btn{background:var(--teal-deep)}
+@media(prefers-color-scheme:dark){.mcard{background:#0B3F44;color:#fff;border-color:rgba(255,243,228,.16)}.mcard::before{opacity:.10}.mcard .btn{background:var(--orange);color:var(--teal-ink)}.mcard:hover .btn{background:#ffc078}}
+
+.offer{display:flex;flex-direction:column}
+.olink{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
+.olink .body{flex:1}
+.pct{background:var(--orange);font-size:.95rem}
+.price .now{font-size:1.65rem}
+.price s{font-size:1.05rem;opacity:.8}
+.save{color:var(--teal);font-size:.95rem;margin:0}
+@media(prefers-color-scheme:dark){.save{color:var(--orange)}}
+.obtn{width:calc(100% - 24px);margin:0 12px 12px;min-height:44px;padding:0 10px;font-size:1rem}
+.obtn.quiet{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+@media(prefers-color-scheme:dark){.obtn.quiet{border-color:var(--orange);color:var(--orange)}}
+.count{background:var(--orange);color:var(--teal-ink);border-radius:999px;padding:6px 18px;font-size:1.1rem;align-self:center}
+.season .cta{align-items:center}
+.hero p.what{font-size:1.05rem;opacity:.95;margin-top:-4px}
+.hero::after{background:linear-gradient(270deg,rgba(8,58,63,.82) 0%,rgba(8,58,63,.5) 40%,rgba(8,58,63,0) 68%)}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(8,58,63,.55)}
+.hero{min-height:min(76vh,680px)}
+@media(max-width:719px){
+ .hero{min-height:68vh}
+ .hero::after{background:linear-gradient(0deg,rgba(8,58,63,.88) 0%,rgba(8,58,63,.62) 38%,rgba(8,58,63,0) 70%)}
+ .hero .wrap{padding-block:120px 28px}
+}
+.offer .obtn{width:calc(100% - 24px);margin:0 12px 12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="https://wazenfoods.com/" aria-label="وازن — الرئيسية">
+   <img src="assets/images/home/logo-white.png" width="46" height="46" alt="" onerror="this.style.display='none'"><span>وازن</span>
+  </a>
+  <nav class="nav-links" aria-label="الأقسام">
+   <a href="#offers">العروض</a><a href="#menu">الأقسام</a><a href="#story">عن وازن</a><a href="#branches">فروعنا</a>
+  </nav>
+  <div class="menus">
+   <a class="m1" href="https://wazenfoods.com/menu.html">منيو الشفا</a>
+   <a class="m2" href="https://wazenfoods.com/meccah_street_menu.html">منيو شارع مكة</a>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" style="padding:0" aria-labelledby="h1">
+ <picture>
+  <source media="(min-width:720px)" srcset="assets/images/home/hero-wide.jpg">
+  <img src="assets/images/home/hero-tall.jpg" width="1000" height="1250" alt="بوكس وازن: ساندويشات توست وراب ومينى برغر بالفراولة والشوكولاتة وبان كيك" fetchpriority="high">
+ </picture>
+ <div class="wrap">
+  <div class="hero-copy">
+   <span class="eyebrow">وازن، خيارك المتوازن</span>
+   <h1 id="h1">لذيذ <em>ومتوازن</em></h1>
+   <p>دايماً كنا مخيّرين: يا أكل طيب، يا أكل صحي.<br>إحنا قلنا: ليش ما يكون الاثنين؟</p>
+   <p class="what">فطور · برغر · سلطات · بوكسات اللمّة · وجبات صحية<br>في شفا بدران وشارع مكة</p>
+  </div>
+ </div>
+</section>
+
+<!-- SEASONAL BANNER + OFFERS (one block) -->
+<section class="season" id="season" aria-label="عروض جمعة وازن">
+ <div class="wrap head">
+  <div class="title" aria-hidden="true"><span>جُمعة وازن</span><span>جَمعة وازن</span><span>جُمعة وازن</span></div>
+  <h2 class="vh">جمعة وازن</h2>
+  <div class="cta">
+   <span class="count" id="count">حتى 30 نوفمبر</span>
+   <a class="btn btn-primary" href="https://wazenfoods.com/NovemberOffers/">كل العروض</a>
+  </div>
+ </div>
+ <div class="wrap" id="offers">
+  <div class="strip" tabindex="0" role="region" aria-label="شريط العروض، مرّر لرؤية المزيد">
+   <!--OFFERS-->
+   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="بوكس النشامى، 8 دنانير بدلاً من 12. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-nashama.jpg" width="700" height="779" alt="بوكس النشامى" loading="lazy"><span class="pct">خصم <span class="num">33%</span></span><span class="top-tag">الأكثر طلباً</span></div><div class="body"><h3>بوكس النشامى</h3><div class="price"><span class="now">8 د</span><s><span class="vh">بدلاً من </span>12 د</s></div><p class="save">وفّر <span class="num">4</span> د</p></div></a><a class="btn btn-primary obtn" aria-label="اطلب بوكس النشامى عبر واتساب" href="https://wa.me/962797999094?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%A7%D8%B2%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%AC%D9%85%D8%B9%D8%A9%20%D9%88%D8%A7%D8%B2%D9%86%3A%20%D8%A8%D9%88%D9%83%D8%B3%20%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D9%85%D9%89.%0A%D8%A7%D9%84%D9%81%D8%B1%D8%B9%3A%20%D8%B4%D9%81%D8%A7%20%D8%A8%D8%AF%D8%B1%D8%A7%D9%86%20/%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%85%D9%83%D8%A9%0A%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20/%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A">اطلب واتساب</a></article>
+   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="ميني توست، 8 دنانير بدلاً من 14. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-mini-toast.jpg" width="700" height="779" alt="ميني توست" loading="lazy"><span class="pct">خصم <span class="num">43%</span></span></div><div class="body"><h3>ميني توست</h3><div class="price"><span class="now">8 د</span><s><span class="vh">بدلاً من </span>14 د</s></div><p class="save">وفّر <span class="num">6</span> د</p></div></a><a class="btn obtn quiet" aria-label="تفاصيل ميني توست" href="https://wazenfoods.com/NovemberOffers/">شوف العرض</a></article>
+   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="بوكس اللمة، 10 دنانير بدلاً من 12.5. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-lamma.jpg" width="700" height="779" alt="بوكس اللمة" loading="lazy"><span class="pct">خصم <span class="num">20%</span></span></div><div class="body"><h3>بوكس اللمة</h3><div class="price"><span class="now">10 د</span><s><span class="vh">بدلاً من </span>12.5 د</s></div><p class="save">وفّر <span class="num">2.5</span> د</p></div></a><a class="btn obtn quiet" aria-label="تفاصيل بوكس اللمة" href="https://wazenfoods.com/NovemberOffers/">شوف العرض</a></article>
+   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="4 جراند، 8 دنانير بدلاً من 12. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-grand.jpg" width="700" height="779" alt="4 جراند" loading="lazy"><span class="pct">خصم <span class="num">33%</span></span><span class="top-tag">الأكثر طلباً</span></div><div class="body"><h3>4 جراند</h3><div class="price"><span class="now">8 د</span><s><span class="vh">بدلاً من </span>12 د</s></div><p class="save">وفّر <span class="num">4</span> د</p></div></a><a class="btn btn-primary obtn" aria-label="اطلب 4 جراند عبر واتساب" href="https://wa.me/962797999094?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%A7%D8%B2%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%AC%D9%85%D8%B9%D8%A9%20%D9%88%D8%A7%D8%B2%D9%86%3A%204%20%D8%AC%D8%B1%D8%A7%D9%86%D8%AF.%0A%D8%A7%D9%84%D9%81%D8%B1%D8%B9%3A%20%D8%B4%D9%81%D8%A7%20%D8%A8%D8%AF%D8%B1%D8%A7%D9%86%20/%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%85%D9%83%D8%A9%0A%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20/%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A">اطلب واتساب</a></article>
+   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="بوكس البركة، 10 دنانير بدلاً من 11.5. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-barakeh.jpg" width="700" height="779" alt="بوكس البركة" loading="lazy"><span class="pct">خصم <span class="num">13%</span></span></div><div class="body"><h3>بوكس البركة</h3><div class="price"><span class="now">10 د</span><s><span class="vh">بدلاً من </span>11.5 د</s></div><p class="save">وفّر <span class="num">1.5</span> د</p></div></a><a class="btn obtn quiet" aria-label="تفاصيل بوكس البركة" href="https://wazenfoods.com/NovemberOffers/">شوف العرض</a></article>
+   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="4 زنجر، 5 دنانير بدلاً من 7.2. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-zinger.jpg" width="700" height="779" alt="4 زنجر" loading="lazy"><span class="pct">خصم <span class="num">31%</span></span><span class="top-tag">الأكثر طلباً</span></div><div class="body"><h3>4 زنجر</h3><div class="price"><span class="now">5 د</span><s><span class="vh">بدلاً من </span>7.2 د</s></div><p class="save">وفّر <span class="num">2.2</span> د</p></div></a><a class="btn btn-primary obtn" aria-label="اطلب 4 زنجر عبر واتساب" href="https://wa.me/962797999094?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%A7%D8%B2%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%AC%D9%85%D8%B9%D8%A9%20%D9%88%D8%A7%D8%B2%D9%86%3A%204%20%D8%B2%D9%86%D8%AC%D8%B1.%0A%D8%A7%D9%84%D9%81%D8%B1%D8%B9%3A%20%D8%B4%D9%81%D8%A7%20%D8%A8%D8%AF%D8%B1%D8%A7%D9%86%20/%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%85%D9%83%D8%A9%0A%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20/%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A">اطلب واتساب</a></article>
+   <a class="offer more" href="https://wazenfoods.com/NovemberOffers/"><div class="more-in"><span class="num big">11</span><h3>تعرّف على كل العروض</h3><span class="btn btn-primary">شوف الكل</span></div></a>
+  </div>
+ </div>
+</section>
+
+<!-- MENUS -->
+<section id="menus" style="padding-block:40px 8px" aria-label="منيو الفروع">
+ <div class="wrap">
+  <div class="menu-cards">
+   <a class="mcard" href="https://wazenfoods.com/menu.html"><span class="mt">منيو الشفا</span><span class="ms">فرع شفا بدران · جلسات وقائمة كاملة</span><span class="btn btn-primary">تصفّح المنيو</span></a>
+   <a class="mcard" href="https://wazenfoods.com/meccah_street_menu.html"><span class="mt">منيو شارع مكة</span><span class="ms">فرع شارع مكة · استلام وتوصيل</span><span class="btn btn-primary">تصفّح المنيو</span></a>
+  </div>
+ </div>
+</section>
+
+<!-- FATOOR AL-BALAD -->
+<section id="balad" hidden style="padding-block:20px 24px" aria-labelledby="balad-h">
+ <div class="wrap">
+  <a class="balad" href="https://wazenfoods.com/balad-breakfast.html" aria-label="فطور البلد، جديد. اكتشف الفطور الجديد">
+   <img src="assets/images/home/fatoor-balad.jpg" width="1400" height="1050" alt="بوكس فطور البلد من وازن: ساندويشات طويلة مع صوصات وبان كيك" loading="lazy">
+   <div class="in"><span class="new">جديد</span><h2 id="balad-h">فطور البلد</h2><p>نكهات من خيرات بلادنا. جرّبها.</p><span class="go2" aria-hidden="true">←</span></div>
+  </a>
+ </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="menu" style="padding-top:8px" aria-labelledby="menu-h">
+ <div class="wrap">
+  <div class="sec-head" style="margin-bottom:16px"><h2 id="menu-h" style="font-size:clamp(1.4rem,3.6vw,1.9rem)">اختار توازنك</h2></div>
+  <div class="cats">
+   <!--CATS-->
+   <a class="cat" href="https://wazenfoods.com/breakfast.html"><img src="assets/images/home/breakfast.jpg" style="object-position:50% 50%" width="800" height="1000" alt="" loading="lazy"><span class="t"><span><h3>الفطور</h3></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+   <a class="cat" href="https://wazenfoods.com/menu.html"><img src="assets/images/home/burger.jpg" style="object-position:50% 50%" width="800" height="1000" alt="" loading="lazy"><span class="t"><span><h3>برغر وساندويشات</h3></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+   <a class="cat" href="https://wazenfoods.com/menu.html"><img src="assets/images/home/burgerbox.jpg" style="object-position:50% 50%" width="800" height="1000" alt="" loading="lazy"><span class="t"><span><h3>بوكسات اللمّة</h3></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+   <a class="cat" href="https://wazenfoods.com/menu.html"><img src="assets/images/home/healthy.jpg" style="object-position:50% 50%" width="800" height="1000" alt="" loading="lazy"><span class="t"><span><h3>الخيارات الصحية</h3></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+   <a class="cat" href="https://wazenfoods.com/menu.html"><img src="assets/images/home/salad.jpg" style="object-position:50% 50%" width="800" height="1000" alt="" loading="lazy"><span class="t"><span><h3>السلطات</h3></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+   <a class="cat" href="https://wazenfoods.com/menu.html"><img src="assets/images/home/breakfast.jpg" style="object-position:75% 80%" width="800" height="1000" alt="" loading="lazy"><span class="t"><span><h3>حلويات ومشروبات</h3></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+  </div>
+ </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story" aria-labelledby="story-h">
+ <div class="wrap grid">
+  <div class="story-text">
+   <h2 id="story-h">وازن: توازن بين اللذيذ والصحي</h2>
+   <p class="lead">من هون إجا اسم وازن. بنفس المكان بتلاقي سلطة طازجة ووجبة صحية، وبتلاقي برغر وسندويشات بتحبها، وفطور مميز يبلّش فيه يومك، وبوكسات للّمّة والجمعة.</p>
+   <p>من شفا بدران لشارع مكة، والحلم أكبر 🔥</p>
+   <p class="sign">وازن، خيارك المتوازن</p>
+  </div>
+  <div class="photos">
+   <img src="assets/images/home/burger.jpg" width="800" height="1000" alt="برغر جراند بالجبن والخس والصوص من وازن" loading="lazy">
+   <img src="assets/images/home/salad.jpg" width="800" height="1000" alt="سلطة يونانية بالجبن والزيتون في علبة وازن" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<!-- BRANCHES -->
+<section id="branches" style="padding-top:8px" aria-labelledby="br-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="br-h">فروعنا</h2></div>
+  <div class="branches">
+   <article class="branch">
+    <h3>فرع شفا بدران</h3>
+    <p>شارع شفا بدران باتجاه دوار الحجاج، بجانب سمارت للهدايا والمنظفات.</p>
+    <p>الدوام: ٩ صباحاً حتى ١٢ ليلاً. الفطور حتى ١٢:٣٠ ظهراً.</p>
+    <div class="row">
+     <a class="btn btn-primary btn-sm" href="https://wazenfoods.com/menu.html">منيو الشفا</a>
+     <a class="btn btn-ghost btn-sm" href="https://maps.app.goo.gl/dwKAawiaqgEQkwiw6">افتح الخريطة</a>
+    </div>
+   </article>
+   <article class="branch">
+    <h3>فرع شارع مكة</h3>
+    <p>شارع مكة، بجانب هايف جيم.</p>
+    <p>الدوام: ٨ صباحاً حتى ١٢ ليلاً.</p>
+    <div class="row">
+     <a class="btn btn-primary btn-sm" href="https://wazenfoods.com/meccah_street_menu.html">منيو شارع مكة</a>
+     <a class="btn btn-ghost btn-sm" href="https://maps.app.goo.gl/EP2jG9d6k3Xn8FKA8">افتح الخريطة</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><img src="assets/images/home/logo-white.png" width="84" height="83" alt="وازن" onerror="this.style.display='none'"><p>وازن، خيارك المتوازن</p></div>
+   <div><h4>روابط</h4><ul>
+    <li><a href="https://wazenfoods.com/menu.html">منيو شفا بدران</a></li>
+    <li><a href="https://wazenfoods.com/meccah_street_menu.html">منيو شارع مكة</a></li>
+    <li><a href="https://wazenfoods.com/paper_menu.html">القائمة الورقية</a></li>
+    <li><a href="https://wazenfoods.com/breakfast.html">الإفطار</a></li>
+    <li><a href="https://wazenfoods.com/branches.html">فروعنا</a></li></ul></div>
+   <div><h4>تواصل معنا</h4><ul>
+    <li><a href="https://wa.me/962797999094">واتساب <bdi dir="ltr">+962 79 799 9094</bdi></a></li>
+    <li><a href="tel:0797999094">اتصل <bdi dir="ltr">0797999094</bdi></a></li>
+    <li><a href="https://www.instagram.com/wazen_foods/">إنستغرام</a></li>
+    <li><a href="https://www.facebook.com/wazen.food">فيسبوك</a></li></ul></div>
+  </div>
+  <p class="copy">© وازن. جميع الحقوق محفوظة.</p>
+ </div>
+</footer>
+
+<div class="bar">
+ <a class="btn btn-primary" href="https://wa.me/962797999094?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%A7%D8%B2%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8.">اطلب واتساب</a>
+ <a class="btn btn-teal" href="tel:0797999094">اتصل الآن</a>
+</div>
+
+<script>
+// Seasonal banner + offers are shown until 30 Nov 2026 (Jordan time, UTC+3). Edit END to change.
+try{
+ var END=Date.UTC(2026,10,30,20,59,59); // 30 Nov 23:59:59 Jordan
+ if(Date.now()>END){
+  var s=document.getElementById('season'),o=document.getElementById('offers');
+  if(s)s.hidden=true; if(o)o.hidden=true;
+ }
+}catch(e){}
+// Banner is live: upload balad-breakfast.html together with this file (set to false to hide)
+var BALAD_READY=true;
+try{ if(BALAD_READY){var b=document.getElementById('balad'); if(b)b.hidden=false;} }catch(e){}
+// Countdown to end of offers (Jordan time)
+try{
+ var c=document.getElementById('count');
+ var J=3*3600*1000, dn=Math.floor((Date.now()+J)/864e5), de=Math.floor((Date.UTC(2026,10,30,20,59,59)+J)/864e5), n=de-dn+1, t;
+ if(n<1)t=''; else if(n===1)t='آخر يوم اليوم'; else if(n===2)t='باقي يومان'; else if(n<=10)t='باقي '+n+' أيام'; else t='باقي '+n+' يوماً';
+ if(c&&t)c.textContent=t;
+}catch(e){}
+</script>
+</body>
 </html>
