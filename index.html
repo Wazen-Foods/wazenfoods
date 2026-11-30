@@ -9,12 +9,12 @@
 <meta name="theme-color" content="#0F757D">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_JO">
 <meta property="og:title" content="وازن | خيارك المتوازن">
-<meta property="og:description" content="فطور، برغر، سلطات وبوكسات اللمّة. عروض جمعة وازن حتى 30 نوفمبر.">
-<meta property="og:image" content="assets/images/home/hero-wide.jpg">
+<meta property="og:description" content="فطور، برغر، سلطات وبوكسات اللمّة. العروض ممددة حتى 5 ديسمبر.">
+<meta property="og:image" content="https://wazenfoods.com/assets/images/home/hero-wide.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gluten:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Hekaya FF";src:local("Hekaya FF Light"),url(assets/fonts/HekayaFF-Light.ttf) format("truetype");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Hekaya FF";src:local("Hekaya FF Light"),url(fonts/HekayaFF-Light.ttf) format("truetype");font-weight:300 700;font-display:swap}
 :root{
  --teal:#0F757D;--teal-deep:#0B4F55;--teal-ink:#083A3F;--orange:#FFAF4E;--cream:#FFF3E4;--cream-2:#FFE7CA;--white:#fff;--campaign:#447175;
  --bg:var(--cream);--text:var(--teal-deep);--head:var(--teal-ink);--card:#fff;--line:rgba(15,117,125,.14);
@@ -256,6 +256,20 @@ bdi{unicode-bidi:isolate}
  .hero .wrap{padding-block:120px 28px}
 }
 .offer .obtn{width:calc(100% - 24px);margin:0 12px 12px}
+
+/* extension banner */
+.extend{padding:0;background:var(--orange);position:relative;z-index:1}
+.ext{display:block;position:relative;overflow:hidden;color:var(--teal-ink);text-decoration:none;isolation:isolate}
+.ext::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;z-index:-1;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%);transform:skewX(-18deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.ext-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:12px}
+.ext-txt{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ext-t{font-size:clamp(1.3rem,4.4vw,2.3rem);line-height:1.25}
+.ext-b{background:var(--teal-ink);color:#fff;min-height:44px;padding:0 22px;font-size:1.05rem;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(8,58,63,.55);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(8,58,63,0);transform:scale(1.04)}}
+.ext:hover .ext-b{background:var(--teal)}
+.ext-img{flex:none;width:clamp(72px,12vw,100px);height:auto;border-radius:14px;transform:rotate(-5deg);box-shadow:0 8px 20px rgba(8,58,63,.35);border:3px solid #fff}
+@media(min-width:760px){.ext-txt{flex-direction:row;align-items:center;gap:28px}}
 </style>
 </head>
 <body>
@@ -267,7 +281,7 @@ bdi{unicode-bidi:isolate}
    <img src="assets/images/home/logo-white.png" width="46" height="46" alt="" onerror="this.style.display='none'"><span>وازن</span>
   </a>
   <nav class="nav-links" aria-label="الأقسام">
-   <a href="#offers">العروض</a><a href="#menu">الأقسام</a><a href="#story">عن وازن</a><a href="#branches">فروعنا</a>
+   <a href="#season">العروض</a><a href="#menu">الأقسام</a><a href="#story">عن وازن</a><a href="#branches">فروعنا</a>
   </nav>
   <div class="menus">
    <a class="m1" href="https://wazenfoods.com/menu.html">منيو الشفا</a>
@@ -275,6 +289,17 @@ bdi{unicode-bidi:isolate}
   </div>
  </div>
 </header>
+
+<!-- OFFERS EXTENSION BANNER (top of page, shown until 5 Dec 2026, Jordan time) -->
+<section class="extend" id="season" aria-label="تمديد العروض حتى 5 ديسمبر">
+ <a class="ext" href="https://wazenfoods.com/NovemberOffers/">
+  <span class="ext-in wrap">
+   <span class="ext-txt"><span class="ext-t">بناءً على طلبكم مددنا العروض <span style="white-space:nowrap">حتى <span class="num">5</span> ديسمبر!</span></span><span class="btn ext-b">اضغط هنا لرؤية العروض ←</span></span>
+   <img class="ext-img" src="assets/images/home/poster-nashama.jpg" width="700" height="779" alt="" aria-hidden="true">
+  </span>
+ </a>
+</section>
+
 
 <main id="main">
 
@@ -290,30 +315,6 @@ bdi{unicode-bidi:isolate}
    <h1 id="h1">لذيذ <em>ومتوازن</em></h1>
    <p>دايماً كنا مخيّرين: يا أكل طيب، يا أكل صحي.<br>إحنا قلنا: ليش ما يكون الاثنين؟</p>
    <p class="what">فطور · برغر · سلطات · بوكسات اللمّة · وجبات صحية<br>في شفا بدران وشارع مكة</p>
-  </div>
- </div>
-</section>
-
-<!-- SEASONAL BANNER + OFFERS (one block) -->
-<section class="season" id="season" aria-label="عروض جمعة وازن">
- <div class="wrap head">
-  <div class="title" aria-hidden="true"><span>جُمعة وازن</span><span>جَمعة وازن</span><span>جُمعة وازن</span></div>
-  <h2 class="vh">جمعة وازن</h2>
-  <div class="cta">
-   <span class="count" id="count">حتى 30 نوفمبر</span>
-   <a class="btn btn-primary" href="https://wazenfoods.com/NovemberOffers/">كل العروض</a>
-  </div>
- </div>
- <div class="wrap" id="offers">
-  <div class="strip" tabindex="0" role="region" aria-label="شريط العروض، مرّر لرؤية المزيد">
-   <!--OFFERS-->
-   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="بوكس النشامى، 8 دنانير بدلاً من 12. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-nashama.jpg" width="700" height="779" alt="بوكس النشامى" loading="lazy"><span class="pct">خصم <span class="num">33%</span></span><span class="top-tag">الأكثر طلباً</span></div><div class="body"><h3>بوكس النشامى</h3><div class="price"><span class="now">8 د</span><s><span class="vh">بدلاً من </span>12 د</s></div><p class="save">وفّر <span class="num">4</span> د</p></div></a><a class="btn btn-primary obtn" aria-label="اطلب بوكس النشامى عبر واتساب" href="https://wa.me/962797999094?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%A7%D8%B2%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%AC%D9%85%D8%B9%D8%A9%20%D9%88%D8%A7%D8%B2%D9%86%3A%20%D8%A8%D9%88%D9%83%D8%B3%20%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D9%85%D9%89.%0A%D8%A7%D9%84%D9%81%D8%B1%D8%B9%3A%20%D8%B4%D9%81%D8%A7%20%D8%A8%D8%AF%D8%B1%D8%A7%D9%86%20/%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%85%D9%83%D8%A9%0A%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20/%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A">اطلب واتساب</a></article>
-   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="ميني توست، 8 دنانير بدلاً من 14. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-mini-toast.jpg" width="700" height="779" alt="ميني توست" loading="lazy"><span class="pct">خصم <span class="num">43%</span></span></div><div class="body"><h3>ميني توست</h3><div class="price"><span class="now">8 د</span><s><span class="vh">بدلاً من </span>14 د</s></div><p class="save">وفّر <span class="num">6</span> د</p></div></a><a class="btn obtn quiet" aria-label="تفاصيل ميني توست" href="https://wazenfoods.com/NovemberOffers/">شوف العرض</a></article>
-   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="بوكس اللمة، 10 دنانير بدلاً من 12.5. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-lamma.jpg" width="700" height="779" alt="بوكس اللمة" loading="lazy"><span class="pct">خصم <span class="num">20%</span></span></div><div class="body"><h3>بوكس اللمة</h3><div class="price"><span class="now">10 د</span><s><span class="vh">بدلاً من </span>12.5 د</s></div><p class="save">وفّر <span class="num">2.5</span> د</p></div></a><a class="btn obtn quiet" aria-label="تفاصيل بوكس اللمة" href="https://wazenfoods.com/NovemberOffers/">شوف العرض</a></article>
-   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="4 جراند، 8 دنانير بدلاً من 12. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-grand.jpg" width="700" height="779" alt="4 جراند" loading="lazy"><span class="pct">خصم <span class="num">33%</span></span><span class="top-tag">الأكثر طلباً</span></div><div class="body"><h3>4 جراند</h3><div class="price"><span class="now">8 د</span><s><span class="vh">بدلاً من </span>12 د</s></div><p class="save">وفّر <span class="num">4</span> د</p></div></a><a class="btn btn-primary obtn" aria-label="اطلب 4 جراند عبر واتساب" href="https://wa.me/962797999094?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%A7%D8%B2%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%AC%D9%85%D8%B9%D8%A9%20%D9%88%D8%A7%D8%B2%D9%86%3A%204%20%D8%AC%D8%B1%D8%A7%D9%86%D8%AF.%0A%D8%A7%D9%84%D9%81%D8%B1%D8%B9%3A%20%D8%B4%D9%81%D8%A7%20%D8%A8%D8%AF%D8%B1%D8%A7%D9%86%20/%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%85%D9%83%D8%A9%0A%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20/%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A">اطلب واتساب</a></article>
-   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="بوكس البركة، 10 دنانير بدلاً من 11.5. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-barakeh.jpg" width="700" height="779" alt="بوكس البركة" loading="lazy"><span class="pct">خصم <span class="num">13%</span></span></div><div class="body"><h3>بوكس البركة</h3><div class="price"><span class="now">10 د</span><s><span class="vh">بدلاً من </span>11.5 د</s></div><p class="save">وفّر <span class="num">1.5</span> د</p></div></a><a class="btn obtn quiet" aria-label="تفاصيل بوكس البركة" href="https://wazenfoods.com/NovemberOffers/">شوف العرض</a></article>
-   <article class="offer"><a class="olink" href="https://wazenfoods.com/NovemberOffers/" aria-label="4 زنجر، 5 دنانير بدلاً من 7.2. افتح صفحة العروض"><div class="ph"><img src="assets/images/home/poster-zinger.jpg" width="700" height="779" alt="4 زنجر" loading="lazy"><span class="pct">خصم <span class="num">31%</span></span><span class="top-tag">الأكثر طلباً</span></div><div class="body"><h3>4 زنجر</h3><div class="price"><span class="now">5 د</span><s><span class="vh">بدلاً من </span>7.2 د</s></div><p class="save">وفّر <span class="num">2.2</span> د</p></div></a><a class="btn btn-primary obtn" aria-label="اطلب 4 زنجر عبر واتساب" href="https://wa.me/962797999094?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%A7%D8%B2%D9%86%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%AC%D9%85%D8%B9%D8%A9%20%D9%88%D8%A7%D8%B2%D9%86%3A%204%20%D8%B2%D9%86%D8%AC%D8%B1.%0A%D8%A7%D9%84%D9%81%D8%B1%D8%B9%3A%20%D8%B4%D9%81%D8%A7%20%D8%A8%D8%AF%D8%B1%D8%A7%D9%86%20/%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%85%D9%83%D8%A9%0A%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20/%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A">اطلب واتساب</a></article>
-   <a class="offer more" href="https://wazenfoods.com/NovemberOffers/"><div class="more-in"><span class="num big">11</span><h3>تعرّف على كل العروض</h3><span class="btn btn-primary">شوف الكل</span></div></a>
   </div>
  </div>
 </section>
@@ -424,24 +425,14 @@ bdi{unicode-bidi:isolate}
 </div>
 
 <script>
-// Seasonal banner + offers are shown until 30 Nov 2026 (Jordan time, UTC+3). Edit END to change.
+// Extension banner is shown until 5 Dec 2026 (Jordan time, UTC+3). Edit END to change.
 try{
- var END=Date.UTC(2026,10,30,20,59,59); // 30 Nov 23:59:59 Jordan
- if(Date.now()>END){
-  var s=document.getElementById('season'),o=document.getElementById('offers');
-  if(s)s.hidden=true; if(o)o.hidden=true;
- }
+ var END=Date.UTC(2026,11,5,20,59,59); // 5 Dec 23:59:59 Jordan
+ if(Date.now()>END){var s=document.getElementById('season'); if(s)s.hidden=true;}
 }catch(e){}
 // Banner is live: upload balad-breakfast.html together with this file (set to false to hide)
 var BALAD_READY=true;
 try{ if(BALAD_READY){var b=document.getElementById('balad'); if(b)b.hidden=false;} }catch(e){}
-// Countdown to end of offers (Jordan time)
-try{
- var c=document.getElementById('count');
- var J=3*3600*1000, dn=Math.floor((Date.now()+J)/864e5), de=Math.floor((Date.UTC(2026,10,30,20,59,59)+J)/864e5), n=de-dn+1, t;
- if(n<1)t=''; else if(n===1)t='آخر يوم اليوم'; else if(n===2)t='باقي يومان'; else if(n<=10)t='باقي '+n+' أيام'; else t='باقي '+n+' يوماً';
- if(c&&t)c.textContent=t;
-}catch(e){}
 </script>
 </body>
 </html>
