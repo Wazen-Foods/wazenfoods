@@ -60,25 +60,38 @@ for page in files(".html", ".css"):
         elif not target.exists():
             broken.append((page.relative_to(ROOT).as_posix(), ref, "غير موجود"))
 
-# ---- ملفات يحمّلها الجافاسكربت: بيانات المنيو والصور المشتقة من أسماء الأصناف
-menu_pages = {"menu.html": "assets/data/menu.json", "meccah_street_menu.html": "assets/data/meccah_street_menu.json"}
-no_photo = []
-for page, data in menu_pages.items():
+# ---- صفحات المنيو: الإعدادات داخل window.WAZEN_MENU في الصفحة، والصور تُشتق من ملف JSON
+MENU_PAGES = ["menu.html", "meccah_street_menu.html"]
+no_photo, no_full = [], []
+for page in MENU_PAGES:
     html = (ROOT / page).read_text(encoding="utf-8")
-    m = re.search(r'data-menu-data="([^"]+)"', html)
-    if not m or m.group(1) != data:
-        broken.append((page, "data-menu-data", f"يجب أن يشير إلى {data}"))
-    referenced.add(data)
-    for s in json.loads((ROOT / data).read_text(encoding="utf-8"))["sections"]:
+    page_refs = set(re.findall(r'["\'](assets/[^"\'<>]+\.(?:jpg|png|json))["\']', html))   # كل المسارات المكتوبة في إعدادات الصفحة
+    for rel in sorted(page_refs):
+        referenced.add(rel)
+        referenced.add(rel.replace("assets/images/menu/", "assets/images/menu-full/"))   # نافذة التكبير
+        if not (ROOT / rel).exists():
+            broken.append((page, rel, "غير موجود"))
+    m_data = re.search(r'data:\s*"([^"]+)"', html)
+    m_base = re.search(r'imgBase:\s*"([^"]+)"', html)
+    if not (m_data and m_base):
+        broken.append((page, "window.WAZEN_MENU", "لا يوجد data أو imgBase"))
+        continue
+    overrides = dict(re.findall(r'"([^"]+/[^"]+)":\s*"(assets/[^"]+)"', html))
+    for s in json.loads((ROOT / m_data.group(1)).read_text(encoding="utf-8"))["sections"]:
         for it in s["items"]:
-            rel = f'assets/images/menu/{s["title"]["en"]}/{it["name"]["en"]}.jpg'
+            key = f'{s["title"]["en"]}/{it["name"]["en"]}'
+            rel = overrides.get(key) or f'{m_base.group(1)}{key}.jpg'
             referenced.add(rel)
+            full = rel.replace("assets/images/menu/", "assets/images/menu-full/")
+            referenced.add(full)
             if not (ROOT / rel).exists():
-                no_photo.append(f'{page}: {s["title"]["en"]} / {it["name"]["en"]}')
-for rel in ("assets/js/menu.js", "assets/images/common/wazen-logo.png", "assets/images/common/placeholder.png"):
+                no_photo.append(f"{page}: {key}")
+            elif not (ROOT / full).exists():
+                no_full.append(f"{page}: {key}")
+for rel in ("assets/js/menu-app.js", "assets/css/menu-app.css", "assets/images/common/wazen-logo.png"):
     referenced.add(rel)
     if not (ROOT / rel).exists():
-        broken.append(("assets/js/menu.js", rel, "غير موجود"))
+        broken.append(("menu pages", rel, "غير موجود"))
 
 # ---- ملفات داخل assets لا يشير إليها أحد
 unused = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "assets").rglob("*"))
@@ -90,6 +103,9 @@ for page, ref, why in broken:
     print(f"   {page}  ->  {ref}   ({why})")
 print(f"\nℹ️  أصناف في المنيو بلا صورة (تظهر صورة placeholder): {len(no_photo)}")
 for x in no_photo:
+    print("   ", x)
+print(f"\nℹ️  أصناف صورتها موجودة لكن بلا نسخة كبيرة في menu-full (نافذة التكبير تستخدم الصغيرة): {len(no_full)}")
+for x in no_full:
     print("   ", x)
 print(f"\nℹ️  ملفات داخل assets لا يستخدمها أي شيء: {len(unused)}")
 for x in unused:

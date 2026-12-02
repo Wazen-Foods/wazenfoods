@@ -1,29 +1,216 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <title>قائمة المطعم</title>
-  <link rel="stylesheet" href="assets/css/menu.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منيو وازن – فرع شفا بدران | فطور، برغر، شاورما، سلطات</title>
+<meta name="description" content="منيو مطعم وازن فرع شفا بدران كامل بالأسعار: فطور، بوكسات مشاركة، شاورما، برغر، ساندويشات، سلطات، وجبات صحية. اطلب مباشرة عبر واتساب.">
+<link rel="canonical" href="https://wazenfoods.com/menu.html">
+<meta property="og:title" content="منيو وازن – فرع شفا بدران">
+<meta property="og:description" content="منيو مطعم وازن فرع شفا بدران كامل بالأسعار، واطلب مباشرة عبر واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wazenfoods.com/menu.html">
+<meta property="og:image" content="https://wazenfoods.com/assets/images/common/wazen-logo.png">
+<meta name="theme-color" content="#0F757D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gluten:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/menu-app.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"وازن","url":"https://wazenfoods.com/","telephone":"+962797999094","servesCuisine":["Breakfast","Burgers","Shawarma","Salads"],
+ "address":{"@type":"PostalAddress","streetAddress":"شارع شفا بدران باتجاه دوار الحجاج، بجانب سمارت للهدايا والمنظفات","addressLocality":"عمّان","addressCountry":"JO"},
+ "openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"23:59"},
+ "menu":"https://wazenfoods.com/menu.html","hasMenu":"https://wazenfoods.com/menu.html"}
+</script>
 </head>
-<body data-menu-data="assets/data/menu.json" data-title-ar="قائمة فرع شفا بدران" data-title-en="Shafa Badran Menu">
-  <!-- الهيدر -->
-  <header class="header">
-    <div class="header-top">
-      <div id="logo"></div>
-      <div id="title"></div>
-      <div id="buttons">
-        <button id="lang-toggle">English</button>
-        <button id="home-screen">🏠</button>
-      </div>
-    </div>
-    <div id="sections-nav" class="sections-nav"></div>
-  </header>
+<body>
+<a class="skip" href="#menu">تخطَّ إلى المنيو</a>
 
-  <!-- المحتوى -->
-  <main>
-    <div id="menu"></div>
-  </main>
+<header class="hdr">
+ <div class="wrap hdr-top">
+  <a class="logo" id="home" href="https://wazenfoods.com/" aria-label="الصفحة الرئيسية لوازن"><img src="assets/images/common/wazen-logo.png" alt="" width="44" height="44" onerror="this.style.display='none'"></a>
+  <h1 id="ttl"></h1>
+  <button type="button" class="hbtn ico" id="sbtn" aria-expanded="false" aria-controls="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></button>
+  <button type="button" class="hbtn" id="lang"></button>
+ </div>
+ <div class="sbar wrap" id="sbar" hidden>
+  <div class="search">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+   <input type="search" id="q" autocomplete="off">
+  </div>
+ </div>
+ <nav class="nav wrap" id="nav" aria-label="أقسام المنيو"></nav>
+</header>
 
-  <script src="assets/js/menu.js"></script>
+<section class="extend" id="promo-wrap" hidden>
+ <a class="ext" id="promo" href="https://wazenfoods.com/NovemberOffers/">
+  <span class="ext-in wrap"><span class="ext-t" id="promo-t"></span><span class="ext-b" id="promo-b"></span></span>
+ </a>
+</section>
+
+<section class="extend lto" id="lto-wrap" hidden>
+ <a class="ext" id="lto" href="#sec-Balad">
+  <span class="ext-in wrap"><span class="ext-t" id="lto-t"></span><span class="ext-b" id="lto-b"></span></span>
+ </a>
+</section>
+
+<main class="wrap">
+ <div id="menu"></div>
+</main>
+
+<footer class="ftr">
+ <div class="wrap ftr-grid">
+  <div>
+   <h2>فرع شفا بدران</h2>
+   <p>شارع شفا بدران باتجاه دوار الحجاج، بجانب سمارت للهدايا والمنظفات.</p>
+   <p>الدوام: 9 صباحاً حتى 12 ليلاً. الفطور حتى 12:30 ظهراً.</p>
+   <div class="ftr-links">
+    <a class="pri" href="https://wa.me/962797999094" rel="noopener">واتساب <bdi dir="ltr">0797999094</bdi></a>
+    <a href="tel:0797999094">اتصال</a>
+    <a href="https://maps.app.goo.gl/dwKAawiaqgEQkwiw6" rel="noopener">الموقع على الخريطة</a>
+    <a href="https://www.instagram.com/wazen_foods/" rel="noopener">إنستغرام</a>
+    <a href="https://www.facebook.com/wazen.food" rel="noopener">فيسبوك</a>
+   </div>
+  </div>
+  <div>
+   <h2>فروع ومنيوهات أخرى</h2>
+   <div class="ftr-links">
+    <a href="https://wazenfoods.com/meccah_street_menu.html">منيو فرع شارع مكة</a>
+    <a href="https://wazenfoods.com/NovemberOffers/">عروض جمعة وازن</a>
+    <a href="https://wazenfoods.com/">الصفحة الرئيسية</a>
+   </div>
+  </div>
+  <div class="ftr-brand">
+   <img src="assets/images/common/wazen-logo.png" alt="" width="56" height="56" onerror="this.style.display='none'">
+   <p>وازن، خيارك المتوازن</p>
+  </div>
+ </div>
+ <p class="wrap copy">© وازن. جميع الحقوق محفوظة.</p>
+</footer>
+
+<div class="bar" role="region" aria-label="الطلب">
+ <div class="bar-in wrap">
+  <button type="button" class="cartbar" id="bar-cart" hidden></button>
+  <a class="btn btn-pri wa" id="bar-wa" hidden></a>
+  <a class="callbtn" id="bar-call" href="tel:0797999094" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="vh" id="bar-call-t"></span></a>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="zoom" id="zoom" aria-label="تفاصيل الصنف">
+ <div class="z-in">
+  <div class="z-top"><button type="button" class="x" id="z-x" aria-label="إغلاق">✕</button><span class="z-handle" id="z-handle" aria-hidden="true"></span><button type="button" class="x" id="z-share" aria-label="نسخ الرابط"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></div>
+  <div id="z-b"></div>
+ </div>
+</dialog>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-t">
+ <div class="cart-in">
+  <div class="cart-h"><h2 id="cart-t"></h2><button type="button" class="x" id="cart-x">✕</button></div>
+  <div class="cart-b" id="cart-b"></div>
+  <div class="cart-f" id="cart-f">
+   <div class="tot"><span id="tot-l"></span><b id="tot-v"></b></div>
+   <p class="fee" id="fee"></p>
+   <a class="btn btn-pri" id="send" target="_blank" rel="noopener"></a>
+  </div>
+ </div>
+</dialog>
+
+<script>
+window.WAZEN_MENU = {
+  branch: { ar: "شفا بدران", en: "Shafa Badran" },
+  whatsapp: "962797999094",
+  phone: "0797999094",
+  data: "assets/data/menu.json",
+  imgBase: "assets/images/menu/",
+  storageKey: "wazen_cart_shafa_badran",
+  offersEnd: "2026-12-05",
+  offersUrl: "https://wazenfoods.com/NovemberOffers/",
+  offers: {
+    "Breakfast Sharing Boxes/Nashama Box": 8,
+    "Breakfast Sharing Boxes/Intim Box": 5,
+    "Sharing Boxes/Lammeh Box": 10,
+    "Sharing Boxes/Barakeh Box": 10
+  },
+  sectionHeaderPos: { "Balad": "50% 82%" },
+  sectionHeaders: {
+    "Balad": "assets/images/menu-full/Balad/Labneh Makdous Sandwich.jpg",
+    "Breakfast": "assets/images/menu/Breakfast/Wazen Breakfast.jpg",
+    "Breakfast Sharing Boxes": "assets/images/menu/Breakfast Sharing Boxes/Nashama Box.jpg",
+    "Shawerma": "assets/images/menu/Shawerma/Small Saj Chicken Shawerma Sandwich.jpg",
+    "Burgers": "assets/images/menu/Burgers/Grand Crispy Chicken Burger.jpg",
+    "Sandwiches": "assets/images/menu/Sandwiches/Zinger Sandwich.jpg",
+    "Sharing Boxes": "assets/images/menu/Sharing Boxes/Lammeh Box.jpg",
+    "Salads": "assets/images/menu/Salads/Ceaser Salad with Grilled Chicken.jpg",
+    "Healthy Meals": "assets/images/menu/Healthy Meals/Grilled Chicken Breast with Sauted Veggies.jpg",
+    "Kids Meals": "assets/images/menu/Kids Meals/Chicken Shawerma Champions Meal.jpg",
+    "Coffee": "assets/images/menu/Coffee/Latte.jpg",
+    "Cold Drinks": "assets/images/menu/Cold Drinks/Wazen Lemonade.jpg",
+    "Seasonal Drinks": "assets/images/menu/Cold Drinks/Pomegrante Juice.jpg",
+    "Desserts": "assets/images/menu/Desserts/Waffle.jpg",
+    "Sides": "assets/images/menu/Sides/French Fries.jpg"
+  },
+  sectionTitles: {
+    "Breakfast": { ar: "الفطور" },
+    "Breakfast Sharing Boxes": { ar: "بوكسات الفطور" },
+    "Sharing Boxes": { ar: "بوكسات المشاركة" }
+  },
+  addons: ["Sides/French Fries||price", "Cold Drinks/Lemonade||medium", "Sides/Extra Sauce||price"],
+  mealUpgrade: {
+    price: 1.5,
+    ids: [
+      "Breakfast/Hash and Eggs Wrap",
+      "Breakfast/Eggs Quesadilla",
+      "Breakfast/Mix Cheese Quesadilla",
+      "Breakfast/Eggs Muffin",
+      "Breakfast/Halloum Muffin",
+      "Breakfast/Halloum Toast",
+      "Breakfast/Kashkaval Toast",
+      "Breakfast/Omlette Toast",
+      "Breakfast/Turkey Toast",
+      "Breakfast/Halloum Sandwich",
+      "Breakfast/Cold Cuts Sandwich"
+    ]
+  },
+  boxSuggest: [
+    { section: "Sandwiches", min: 3, box: "Sharing Boxes/Lammeh Box" }
+  ],
+  featured: [],
+  lto: {
+    id: "Balad",
+    end: "2026-12-31",
+    title: { ar: "الفطور البلدي", en: "Baladi Breakfast" },
+    banner: { ar: "جديد: الفطور البلدي", en: "New: Baladi Breakfast", btn: { ar: "شوفه ←", en: "See it →" } },
+    note: { ar: "لفترة محدودة. الفطور البلدي من 9 صباحاً وحتى 12:30 ظهراً. بوكس البلد يكفي 3 أشخاص.", en: "Limited time. Baladi Breakfast is served 9 AM to 12:30 PM. The Balad Box feeds 3." },
+    items: [
+      { id: "Balad Box", name: { ar: "بوكس البلد", en: "Balad Box" }, desc: { ar: "2 ساندويش لبنة ومكدوس · 2 ساندويش مفركة بطاطا حرة · 1 ساندويش جبنة وزعتر أخضر ورق · ميني بان كيك بنكهة دبس التمر بالطحينية · ميني مفن بالزعتر · يكفي 3 أشخاص", en: "2 labneh & makdous sandwiches · 2 spicy potato mafraka sandwiches · 1 cheese & fresh zaatar sandwich · mini pancakes with date molasses & tahini · mini zaatar muffin · serves 3" }, price: 10, img: "assets/images/menu/Balad/Balad Box.jpg" },
+      { id: "Labneh Makdous", name: { ar: "ساندويش لبنة ومكدوس", en: "Labneh & Makdous Sandwich" }, desc: { ar: "لبنة · مكدوس · بندورة · مكوّن سرّي مقرمش", en: "Labneh · makdous · tomato · a secret crunchy ingredient" }, price: 1.5, img: "assets/images/menu/Balad/Labneh Makdous Sandwich.jpg" },
+      { id: "Mafraka", name: { ar: "ساندويش مفركة بطاطا حرة", en: "Spicy Potato Mafraka Sandwich" }, desc: { ar: "مفركة بطاطا حرة · خس · صوص", en: "Spicy potato mafraka · lettuce · sauce" }, price: 1.5, img: "assets/images/menu/Balad/Mafraka Sandwich.jpg" },
+      { id: "Cheese Zaatar", name: { ar: "ساندويش جبنة وزعتر أخضر ورق", en: "Cheese & Fresh Zaatar Sandwich" }, desc: { ar: "جبنة بيضاء · بندورة · زيتون أسود · زعتر أخضر ورق", en: "White cheese · tomato · black olives · fresh zaatar leaves" }, price: 1.5, img: "assets/images/menu/Balad/Cheese Zaatar Sandwich.jpg" }
+    ]
+  },
+  tabs: [
+    { id: "Balad", ar: "الفطور البلدي", en: "Baladi Breakfast", icon: "spark", secs: ["Balad"] },
+    { id: "Breakfast", ar: "الفطور", en: "Breakfast", icon: "sun", secs: ["Breakfast"] },
+    { id: "Boxes", ar: "البوكسات", en: "Boxes", icon: "box", secs: ["Breakfast Sharing Boxes", "Sharing Boxes"] },
+    { id: "Shawerma", ar: "شاورما على الصاج", en: "Shawerma", icon: "wrap", secs: ["Shawerma"] },
+    { id: "Burgers", ar: "البرغر", en: "Burgers", icon: "burger", secs: ["Burgers"] },
+    { id: "Sandwiches", ar: "الساندويتشات", en: "Sandwiches", icon: "sand", secs: ["Sandwiches"] },
+    { id: "Salads", ar: "السلطات", en: "Salads", icon: "leaf", secs: ["Salads"] },
+    { id: "Healthy Meals", ar: "الوجبات الصحية", en: "Healthy", icon: "heart", secs: ["Healthy Meals"] },
+    { id: "Kids Meals", ar: "وجبات الأطفال", en: "Kids", icon: "smile", secs: ["Kids Meals"] },
+    { id: "Coffee", ar: "القهوة", en: "Coffee", icon: "cup", secs: ["Coffee"] },
+    { id: "Cold Drinks", ar: "المشروبات", en: "Drinks", icon: "glass", secs: ["Cold Drinks", "Seasonal Drinks"] },
+    { id: "Desserts", ar: "الحلويات", en: "Desserts", icon: "cake", secs: ["Desserts"] },
+    { id: "Sides", ar: "الأطباق الجانبية", en: "Sides", icon: "fries", secs: ["Sides"] }
+  ],
+  sectionOrder: ["Balad","Breakfast","Breakfast Sharing Boxes","Sharing Boxes","Shawerma","Burgers","Sandwiches","Salads","Healthy Meals","Kids Meals","Coffee","Cold Drinks","Seasonal Drinks","Desserts","Sides"],
+  healthySecs: ["Healthy Meals"],
+  healthyIds: ["Burgers/Light Burger","Burgers/Grilled Chicken Burger","Sandwiches/Grilled Chicken Sandwich","Breakfast/Healthy Breakfast","Shawerma/Light Chicken Shawerma","Shawerma/Light Beef Shawerma","Salads/Ceaser Salad with Grilled Chicken","Kids Meals/Grilled Chicken Champions Meal"],
+  sectionNotes: { "Breakfast": { ar: "الفطور من 9 صباحاً وحتى 12:30 ظهراً.", en: "Breakfast is served from 9 AM until 12:30 PM." } },
+  spicyIds: ["Burgers/Spicy Grand Crispy Chicken Burger"]
+};
+</script>
+<script src="assets/js/menu-app.js"></script>
 </body>
 </html>

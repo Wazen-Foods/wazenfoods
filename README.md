@@ -19,15 +19,16 @@ Wazen_Site/
 ├── CNAME
 │
 ├── assets/
-│   ├── css/    home.css · balad-breakfast.css · menu.css · branches.css
-│   ├── js/     home.js · balad-breakfast.js · menu.js
+│   ├── css/    home.css · balad-breakfast.css · menu-app.css · branches.css
+│   ├── js/     home.js · balad-breakfast.js · menu-app.js
 │   ├── data/   menu.json · meccah_street_menu.json      ← أصناف المنيو وأسعارها
 │   ├── fonts/  HekayaFF-Light.ttf (الرئيسية وفطور البلد) · FFHekaya-Light.ttf (المنيو والفروع)
 │   └── images/
-│       ├── common/   الشعار، الأيقونة، placeholder، أيقونة الخريطة
+│       ├── common/   الشعار، الأيقونة، نقشة ph-pattern، أيقونة الخريطة
 │       ├── home/     صور الصفحة الرئيسية
 │       ├── balad/    صور صفحة فطور البلد
-│       └── menu/<القسم>/<الصنف>.jpg    صور أصناف المنيو
+│       ├── menu/<القسم>/<الصنف>.jpg        صور الأصناف المضغوطة (تظهر في الصفحة)
+│       └── menu-full/<القسم>/<الصنف>.jpg   النسخة الكبيرة لنافذة التكبير (اختيارية)
 │
 ├── _tools/
 │   ├── balad_breakfast/   build.py + template.html (مصدر صفحة فطور البلد)
@@ -42,10 +43,10 @@ Wazen_Site/
 | أريد أن… | الملف |
 |---|---|
 | أغيّر سعر صنف أو اسمه أو وصفه، أو أضيف/أحذف صنفاً | `assets/data/menu.json` (شفا بدران) أو `assets/data/meccah_street_menu.json` (شارع مكة) |
-| أضيف صورة لصنف | أنشئ `assets/images/menu/<اسم القسم>/<اسم الصنف>.jpg` — الاسمان **بالإنجليزية كما هما حرفياً في ملف JSON**، والامتداد `jpg` بحروف صغيرة. الصنف بلا صورة تظهر له صورة `placeholder` تلقائياً |
-| أضيف قسماً جديداً للمنيو | أضفه في ملف JSON، وأنشئ مجلداً بنفس اسمه الإنجليزي داخل `assets/images/menu/` |
-| أغيّر تصميم صفحة المنيو | `assets/css/menu.css` (التصميم) و`assets/js/menu.js` (طريقة العرض، مشتركة بين المنيوين). كل صفحة منيو تحدد ملف بياناتها وعنوانها في وسوم `data-*` داخل `<body>` |
-| أغيّر تاريخ انتهاء بنر العروض في الرئيسية أو أُظهر/أخفي بنر فطور البلد | `assets/js/home.js` (`END` و`BALAD_READY`) |
+| أضيف صورة لصنف | `assets/images/menu/<اسم القسم>/<اسم الصنف>.jpg` — الاسمان **بالإنجليزية كما هما حرفياً في ملف JSON**، والامتداد `jpg` بحروف صغيرة، وحجمها صغير (نحو 100KB أو أقل). اختيارياً ضع نسخة كبيرة بنفس الاسم في `assets/images/menu-full/` لتظهر عند التكبير. الصنف بلا صورة تظهر له صورة بديلة تلقائياً |
+| أضيف قسماً جديداً للمنيو | أضفه في ملف JSON ثم أضف اسمه في `sectionOrder` داخل صفحة المنيو، وأنشئ مجلداً بنفس اسمه الإنجليزي داخل `assets/images/menu/` |
+| أغيّر عروض الجمعة (الأسعار والتاريخ)، رقم الواتساب، قسم الفطور البلدي، أو الأصناف المقترحة | كتلة `window.WAZEN_MENU` داخل `menu.html` أو `meccah_street_menu.html`: `offers` و`offersEnd` للعروض، `whatsapp` و`phone` للأرقام، `lto` للفطور البلدي وتاريخ انتهائه، `mealUpgrade` و`boxSuggest` للاقتراحات |
+| أغيّر تصميم أو سلوك المنيو (السلة، البحث، التكبير، النصوص) | `assets/css/menu-app.css` و`assets/js/menu-app.js` — ملفان مشتركان بين صفحتي المنيو، فأي تعديل يطبَّق على الفرعين |
 | أغيّر ألوان أو تنسيق الرئيسية | `assets/css/home.css` (والنص في `index.html`) |
 | أغيّر بوكسات/أسعار/وصف فطور البلد | `_tools/balad_breakfast/build.py` ثم شغّل `python3 _tools/balad_breakfast/build.py` فتُولَّد `balad-breakfast.html` |
 | أغيّر نص أو تصميم صفحة فطور البلد | `_tools/balad_breakfast/template.html` و`assets/css/balad-breakfast.css`، ثم أعد التوليد كما فوق. تاريخ انتهاء عروض نوفمبر داخل الصفحة في `assets/js/balad-breakfast.js` ونص «عرض حتى 30 نوفمبر» في `build.py` |
