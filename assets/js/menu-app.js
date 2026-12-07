@@ -325,6 +325,15 @@
       var id = Object.keys(INDEX).filter(function (k) { return slug(k) === p; })[0]; if (id) { var c = document.getElementById("i-" + slug(id)); if (c) c.scrollIntoView(); openZoom(id); } } catch (e) {}
   }
 
+  function scrollToHash() {
+    try {
+      var h = location.hash ? location.hash.slice(1) : "";
+      if (!h) return;
+      var el = document.getElementById(h);
+      if (el) el.scrollIntoView();
+    } catch (e) {}
+  }
+
   /* ---------- الأحداث ---------- */
   function bind() {
     $("#lang").addEventListener("click", function () { lang = lang === "ar" ? "en" : "ar"; store.set("lang", lang); render(); });
@@ -376,7 +385,11 @@
   function init() {
     var saved = store.get("lang"); lang = saved === "en" ? "en" : "ar";
     bind();
-    fetch(C.data).then(function (r) { return r.json(); }).then(function (raw) { build(raw); loadCart(); render(); openFromUrl(); })
+    fetch(C.data).then(function (r) { return r.json(); }).then(function (raw) {
+      build(raw); loadCart(); render(); openFromUrl(); scrollToHash();
+      setTimeout(scrollToHash, 250);
+      setTimeout(scrollToHash, 700);
+    })
       .catch(function () { $("#menu").innerHTML = '<p class="empty">تعذّر تحميل المنيو. جرّب تحديث الصفحة أو اتصل بنا: <bdi dir="ltr">' + C.phone + "</bdi></p>"; });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
